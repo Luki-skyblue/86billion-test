@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>8,589,934,592 Personalities | 無料性格診断テスト</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --accent: #4b6fff;
+      --accent-soft: #eef2ff;
+      --border: #dddddd;
+      --bg: #fafafa;
+      --text-main: #222222;
+      --text-sub: #666666;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 800px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+    .hero {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+    .hero-title-main {
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    .hero-title-sub {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+    .hero-copy {
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      margin-bottom: 8px;
+    }
+    .hero-buttons {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-primary {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: white;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+    .small-note {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      margin-bottom: 4px;
+    }
+    .grid-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .grid-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      margin: 24px 0 8px;
+    }
+
+    /* Quiz & result */
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      margin-top: 24px;
+    }
+    #quiz, #result {
+      display: none;
+    }
+    #progress {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .progress-bar-wrapper {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #eee;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #8e5aff);
+      transition: width 0.2s ease-out;
+    }
+    #question {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+    .choice-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 520px) {
+      .choice-buttons {
+        flex-direction: row;
+      }
+    }
+    .choice-btn {
+      flex: 1;
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid #bbbbbb;
+      cursor: pointer;
+      background: #f7f7f7;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .choice-btn:hover {
+      background: #eeeeee;
+    }
+    .choice-btn:active {
+      transform: translateY(1px);
+    }
+    .help-text {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+
+    /* Result */
+    .result-badge {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .result-type {
+      font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+    .result-section {
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+    .result-section h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      font-size: 0.75rem;
+      margin: 0 4px 4px 0;
+    }
+    pre.copy-block {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      border: 1px dashed #cccccc;
+    }
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      background: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--accent);
+      margin-top: 16px;
+    }
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Hero / top -->
+    <section id="landing" class="hero">
+      <div class="badge">8,589,934,592 Personalities</div>
+      <div class="hero-title-main">約86億タイプ診断</div>
+      <div class="hero-title-sub">人類を 2³³ 通りに分類する、どうでもいい二択嗜好テスト</div>
+
+      <div class="hero-copy">
+        パン派かご飯派か。きのこの山かたけのこの里か。<br>
+        33個のどうでもいい二択に答えるだけで、<br>
+        あなたの「しょうもないこだわり」が1ビットずつ記録されます。
+      </div>
+
+      <div class="hero-buttons">
+        <button id="startBtn" class="btn-primary">無料で診断を始める</button>
+        <button id="scrollToQuizBtn" class="btn-ghost">質問一覧を見ながら答える</button>
+      </div>
+
+      <div class="small-note">
+        ※ MBTI® や 16Personalities などの性格診断とは一切関係のない、個人制作のネタ診断です。<br>
+        ※ 就職・進路・恋愛・人生の重大な決断には絶対に使わないでください。
+      </div>
+
+      <div class="grid-3">
+        <div class="grid-card">
+          <h3>33問の二択</h3>
+          <p>ほぼ全部「食べ物」と「生活習慣」。<br>正解も不正解もありません。</p>
+        </div>
+        <div class="grid-card">
+          <h3>ビット列で保存</h3>
+          <p>あなたの回答は 33ビットの 0/1 として保存され、<br>「どうでもいい自己紹介コード」になります。</p>
+        </div>
+        <div class="grid-card">
+          <h3>自己紹介カード</h3>
+          <p>結果ページでは、コピペできる<br>「嗜好プロフィール」が生成されます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="card">
+      <div id="progress"></div>
+      <div class="progress-bar-wrapper">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div id="question"></div>
+      <div class="choice-buttons">
+        <button id="btnA" class="choice-btn"></button>
+        <button id="btnB" class="choice-btn"></button>
+      </div>
+      <div class="help-text">
+        深く考えず、<strong>最初に「こっちかな」と思ったほう</strong>を選んでください。<br>
+        正解・不正解はありません。全部ただの好みです。
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="card">
+      <div class="result-badge">結果</div>
+      <h2 id="resultTitle">あなたの嗜好タイプ</h2>
+      <div class="result-section">
+        <h3>内部コード（33ビット）</h3>
+        <p class="result-type" id="bitStringEl"></p>
+        <p class="result-type">HEXコード：<span id="hexCodeEl"></span></p>
+        <p class="small-note">
+          ※ 0 が「A側」、1 が「B側」を意味します。<br>
+          （例：パン派=0、ご飯派=1）
+        </p>
+      </div>
+
+      <div class="result-section">
+        <h3>ざっくり概要</h3>
+        <p id="summaryText"></p>
+        <div id="pillContainer"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>自己紹介カード（コピペ用）</h3>
+        <p class="small-note">SNSやプロフィールに貼りたくなったらご自由にどうぞ。</p>
+        <pre class="copy-block" id="copyBlock"></pre>
+      </div>
+
+      <button id="restartBtn" class="btn-secondary">もう一度診断する</button>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const questions = [
+      {
+        text: "Q1. 朝ごはんはどっち派？",
+        a: "パン派",
+        b: "ご飯派"
+      },
+      {
+        text: "Q2. どっちが好き？",
+        a: "うどん派",
+        b: "そば派"
+      },
+      {
+        text: "Q3. カレーはどっち寄り？",
+        a: "甘口派",
+        b: "辛口派"
+      },
+      {
+        text: "Q4. 焼き鳥は？",
+        a: "タレ派",
+        b: "塩派"
+      },
+      {
+        text: "Q5. チョコは？",
+        a: "ビター派",
+        b: "ミルク派"
+      },
+
+      {
+        text: "Q6. 目玉焼きにかけるのは？",
+        a: "しょうゆ派",
+        b: "ソース派"
+      },
+      {
+        text: "Q7. シチューは？",
+        a: "ご飯にかける派",
+        b: "かけない派"
+      },
+      {
+        text: "Q8. お好み焼きは？",
+        a: "ご飯と一緒に食べる派",
+        b: "おかずにはしない派"
+      },
+      {
+        text: "Q9. ピザ生地は？",
+        a: "薄いクリスピー派",
+        b: "ふわふわ生地派"
+      },
+      {
+        text: "Q10. おにぎりの海苔は？",
+        a: "パリパリ派",
+        b: "しっとり派"
+      },
+
+      {
+        text: "Q11. あんこは？",
+        a: "つぶあん派",
+        b: "こしあん派"
+      },
+      {
+        text: "Q12. チョコ菓子といえば？",
+        a: "きのこの山派",
+        b: "たけのこの里派"
+      },
+      {
+        text: "Q13. アイスは？",
+        a: "カップ派",
+        b: "コーン派"
+      },
+      {
+        text: "Q14. チョコミントは？",
+        a: "好き",
+        b: "嫌い"
+      },
+      {
+        text: "Q15. 飲み物は？",
+        a: "コーヒー派",
+        b: "紅茶派"
+      },
+
+      {
+        text: "Q16. スポドリといえば？",
+        a: "ポカリ派",
+        b: "アクエリ派"
+      },
+      {
+        text: "Q17. 動物は？",
+        a: "犬派",
+        b: "猫派"
+      },
+      {
+        text: "Q18. 生活リズムは？",
+        a: "朝型派",
+        b: "夜型派"
+      },
+      {
+        text: "Q19. 自分をどっちだと思う？",
+        a: "理系",
+        b: "文系"
+      },
+      {
+        text: "Q20. 休日は？",
+        a: "インドア派",
+        b: "アウトドア派"
+      },
+
+      {
+        text: "Q21. 住むなら？",
+        a: "都会派",
+        b: "田舎派"
+      },
+      {
+        text: "Q22. 好きな季節は？",
+        a: "夏派",
+        b: "冬派"
+      },
+      {
+        text: "Q23. レジャーなら？",
+        a: "海派",
+        b: "山派"
+      },
+      {
+        text: "Q24. 寝具は？",
+        a: "ベッド派",
+        b: "布団派"
+      },
+      {
+        text: "Q25. 好きなのは？",
+        a: "和式トイレ",
+        b: "洋式トイレ"
+      },
+
+      {
+        text: "Q26. 映画を見るなら？",
+        a: "字幕派",
+        b: "吹き替え派"
+      },
+      {
+        text: "Q27. 本は？",
+        a: "紙の本派",
+        b: "電子書籍派"
+      },
+      {
+        text: "Q28. イヤホンは？",
+        a: "無線派",
+        b: "有線派"
+      },
+      {
+        text: "Q29. お風呂は？",
+        a: "シャワーだけ派",
+        b: "湯船につかる派"
+      },
+      {
+        text: "Q30. 支払いは？",
+        a: "現金派",
+        b: "キャッシュレス派"
+      },
+
+      {
+        text: "Q31. ディズニーに行くなら？",
+        a: "ランド派",
+        b: "シー派"
+      },
+      {
+        text: "Q32. もらえるならどっち？",
+        a: "どこでもドア派",
+        b: "タイムマシン派"
+      },
+      {
+        text: "Q33. 自然に腕を組むと？",
+        a: "右腕が上",
+        b: "左腕が上"
+      }
+    ];
+
+    // Elements
+    const landingEl = document.getElementById("landing");
+    const quizEl = document.getElementById("quiz");
+    const resultEl = document.getElementById("result");
+    const startBtn = document.getElementById("startBtn");
+    const scrollToQuizBtn = document.getElementById("scrollToQuizBtn");
+    const progressEl = document.getElementById("progress");
+    const progressBar = document.getElementById("progressBar");
+    const questionEl = document.getElementById("question");
+    const btnA = document.getElementById("btnA");
+    const btnB = document.getElementById("btnB");
+    const bitStringEl = document.getElementById("bitStringEl");
+    const hexCodeEl = document.getElementById("hexCodeEl");
+    const summaryTextEl = document.getElementById("summaryText");
+    const pillContainerEl = document.getElementById("pillContainer");
+    const copyBlockEl = document.getElementById("copyBlock");
+    const restartBtn = document.getElementById("restartBtn");
+
+    let currentIndex = 0;
+    let answers = [];
+
+    function startQuiz(scrollIntoView) {
+      landingEl.style.display = "none";
+      resultEl.style.display = "none";
+      quizEl.style.display = "block";
+      currentIndex = 0;
+      answers = [];
+      showQuestion();
+      if (scrollIntoView) {
+        quizEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function showQuestion() {
+      if (currentIndex >= questions.length) {
+        showResult();
+        return;
+      }
+      const q = questions[currentIndex];
+      progressEl.textContent = `質問 ${currentIndex + 1} / ${questions.length}`;
+      const percent = ((currentIndex) / questions.length) * 100;
+      progressBar.style.width = percent + "%";
+      questionEl.textContent = q.text;
+      btnA.textContent = q.a;
+      btnB.textContent = q.b;
+    }
+
+    function answer(value) {
+      answers.push(value); // 0 or 1
+      currentIndex++;
+      showQuestion();
+    }
+
+    function showResult() {
+      quizEl.style.display = "none";
+      resultEl.style.display = "block";
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      const bitString = answers.map(v => v.toString()).join("");
+      bitStringEl.textContent = bitString || "(未回答)";
+      const hex = parseInt(bitString || "0", 2).toString(16).toUpperCase();
+      hexCodeEl.textContent = hex;
+
+      // ざっくり概要（雑にいくつかの質問からコメント生成）
+      const lines = [];
+
+      if (answers[0] === 0) {
+        lines.push("朝はパンで始まるタイプです。");
+      } else {
+        lines.push("朝はご飯でしっかり派です。");
+      }
+
+      if (answers[16] === 0) {
+        lines.push("犬派の気質が強めです。猫も嫌いとは言ってません。たぶん。");
+      } else {
+        lines.push("猫派の気質が強めです。犬も嫌いとは言ってません。たぶん。");
+      }
+
+      if (answers[19] === 0) {
+        lines.push("休日はどちらかというとインドア寄り。家で完結する楽しみが多そうです。");
+      } else {
+        lines.push("休日はどちらかというとアウトドア寄り。家にこもりすぎるとソワソワするかも。");
+      }
+
+      if (answers[21] === 0) {
+        lines.push("都会の便利さを愛しつつも、たまに田舎に逃げたくなるタイプかもしれません。");
+      } else {
+        lines.push("自然や静かな環境を好む、田舎シンパタイプです。");
+      }
+
+      if (answers[29] === 0) {
+        lines.push("支払いはまだ現金に安心感を覚える派です。");
+      } else {
+        lines.push("支払いはキャッシュレスにかなり慣れているタイプです。");
+      }
+
+      if (answers[32] === 0) {
+        lines.push("腕を組むときは右腕が上に来るクセがあります。");
+      } else {
+        lines.push("腕を組むときは左腕が上に来るクセがあります。");
+      }
+
+      summaryTextEl.innerHTML = lines.join("<br>");
+
+      // pill 表示（全部の回答を丸タグに）
+      pillContainerEl.innerHTML = "";
+      questions.forEach((q, i) => {
+        const span = document.createElement("span");
+        span.className = "pill";
+        const label = answers[i] === 0 ? q.a : q.b;
+        span.textContent = label;
+        pillContainerEl.appendChild(span);
+      });
+
+      // 自己紹介カード（テキスト）
+      const introLines = [];
+      introLines.push("【約86億タイプ診断 結果】");
+      introLines.push("");
+      introLines.push("◆ 基本情報（ビット列）");
+      introLines.push("  " + bitString + "  (HEX: " + hex + ")");
+      introLines.push("");
+      introLines.push("◆ 嗜好プロフィール");
+      questions.forEach((q, i) => {
+        const label = answers[i] === 0 ? q.a : q.b;
+        introLines.push(`・${q.text} → ${label}`);
+      });
+      introLines.push("");
+      introLines.push("※ MBTI や 16Personalities とは無関係なネタ診断です。");
+
+      copyBlockEl.textContent = introLines.join("\n");
+    }
+
+    // Event listeners
+    startBtn.addEventListener("click", () => startQuiz(true));
+    scrollToQuizBtn.addEventListener("click", () => startQuiz(true));
+    btnA.addEventListener("click", () => answer(0));
+    btnB.addEventListener("click", () => answer(1));
+    restartBtn.addEventListener("click", () => {
+      // ページをリロードせずにリセット
+      landingEl.style.display = "block";
+      quizEl.style.display = "none";
+      resultEl.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
